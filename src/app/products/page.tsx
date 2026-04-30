@@ -27,15 +27,12 @@ export default function ProductsPage() {
               {cat.items.map((product) => (
                 <div key={product.id} className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow group">
                   {/* Product image */}
-                  <div className="relative aspect-square bg-gradient-to-br from-slate-100 to-slate-200">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="font-ibm-plex-mono text-2xl font-bold text-slate-300 mb-1">
-                          {product.id.split('-')[0].toUpperCase()}
-                        </div>
-                        <div className="font-inter text-xs text-slate-400">{product.category}</div>
-                      </div>
-                    </div>
+                  <div className="relative aspect-square bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
                   <div className="p-4">
                     <h3 className="font-lora text-sm font-semibold text-slate-900 mb-1 leading-tight group-hover:text-amber-600 transition-colors">
@@ -68,7 +65,7 @@ export default function ProductsPage() {
 
       {/* CTA */}
       <section className="py-16 bg-slate-900">
-        <div className="max-w-7xl mx--auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-lora text-3xl font-bold text-white mb-4">Need Something Custom?</h2>
           <p className="font-inter text-slate-300 mb-8 max-w-2xl mx-auto">
             We specialize in custom designs and OEM/ODM services. Share your ideas and we&apos;ll make them reality.
